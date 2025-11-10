@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Music Player Interface</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="sidebar">
+        <div class="data:image/png;base64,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">🎶</div>
+        <div class="menu">
+            <button class="menu-item">Home</button>
+            <button class="menu-item">Your Library</button>
+        </div>
+        <div class="playlists">
+            <h3>Playlists</h3>
+            <button class="playlist-item">Teja</button>
+        </div>
+    </div>
+
+    <div class="main-content">
+        <div class="search-bar">
+            <input type="text" placeholder="What do you want to play?">
+        </div>
+        <div class="categories">
+            <button>All</button>
+            <button>Music</button>
+            <button>Podcasts</button>
+        </div>
+
+        <h2>Made For You</h2>
+        <div class="playlist-grid">
+            <div class="playlist-card">Daily Mix 1</div>
+            <div class="playlist-card">Daily Mix 2</div>
+            <div class="playlist-card">Daily Mix 3</div>
+            <div class="playlist-card">Daily Mix 4</div>
+            <div class="playlist-card">Daily Mix 5</div>
+        </div>
+    </div>
+
+    <div class="footer-player">
+        <div class="song-info">
+            <p>Daavudi - Nakash Aziz</p>
+        </div>
+        <div class="controls">
+            <button>⏮️</button>
+            <button>▶️</button>
+            <button>⏭️</button>
+        </div>
+        <div class="progress-bar">
+            <span>0:58</span>
+            <input type="range" min="0" max="100" value="30">
+            <span>3:49</span>
+        </div>
+    </div>
+
+    <script src="scripts.js"></script>
+</body>
+</html>

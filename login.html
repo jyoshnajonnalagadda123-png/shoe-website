@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Login or Register</title>
+    <link rel="stylesheet" href="form.css">
+    <!-- Firebase SDKs -->
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-auth.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+    <style>
+/* General styles */
+body {
+    font-family: 'Arial', sans-serif;
+    background-image: linear-gradient(135deg, #1b1b1b 10%, #000000 100%);
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background-color: rgba(245, 245, 245, 0);
+    border-radius: 15px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.8); /* Dark shadow effect */
+    width: 350px;
+    padding: 30px;
+    text-align: center;
+}
+
+/* Tab styles */
+.tabs {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.tab-label {
+    flex: 1;
+    padding: 15px 0;
+    cursor: pointer;
+    text-transform: uppercase;
+    color: #ffffff;
+    font-weight: bold;
+    border-bottom: 3px solid transparent;
+    transition: all 0.3s ease;
+}
+
+input[type="radio"] {
+    display: none;
+}
+
+#login-tab:checked ~ .tabs label[for="login-tab"],
+#register-tab:checked ~ .tabs label[for="register-tab"] {
+    border-bottom: 3px solid #6C63FF; /* Active tab color */
+    color: #6C63FF;
+}
+
+.form-container {
+    position: relative;
+}
+
+.form-content form {
+    display: none;
+    animation: fadeIn 0.3s ease-in-out;
+}
+
+#login-tab:checked ~ .form-content #login-form,
+#register-tab:checked ~ .form-content #register-form {
+    display: block;
+}
+
+/* Form group styles */
+.form-group {
+    margin-bottom: 15px;
+    text-align: left;
+}
+
+.form-group label {
+    font-weight: bold;
+    font-size: 14px;
+    color: #ffffff;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    margin-top: 8px;
+    font-size: 16px;
+    transition: border 0.3s ease;
+}
+
+.form-group input:focus {
+    border-color: #6C63FF;
+}
+
+/* Button styles */
+.btn {
+    background: linear-gradient(90deg, #ff0000, #ff0c0c);
+    border: none;
+    padding: 12px;
+    width: 100%;
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background 0.3s ease, transform 0.2s ease;
+}
+
+.btn:hover {
+    background: linear-gradient(90deg, #ff0c0c, #ff0000);
+    transform: scale(1.05);
+}
+
+.btn:active {
+    transform: scale(1);
+}
+
+/* Link styles */
+.message {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.message a {
+    color: #6C63FF;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.message a:hover {
+    text-decoration: underline;
+}
+
+/* Smooth animation */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Responsive design */
+@media (max-width: 400px) {
+    .container {
+        width: 95%;
+        padding: 20px;
+    }
+}
+    </style>
+</head>
+<body>
+    
+    
+    <div class="container">
+        <div class="form-container">
+            <input type="radio" id="login-tab" name="tab" checked>
+            <input type="radio" id="register-tab" name="tab">
+            <div class="tabs">
+                <label for="login-tab" class="tab-label">Login</label>
+                <label for="register-tab" class="tab-label">Register</label>
+            </div>
+            <div class="form-content">
+                <!-- Login Form -->
+                <form id="login-form">
+                    <h2 style="color: white;">Login</h2>
+                    <div class="form-group">
+                        <label for="login-email">Email</label>
+                        <input type="email" id="login-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="login-password">Password</label>
+                        <input type="password" id="login-password" required>
+                    </div>
+                    <a href="index.html">
+                        <button class="btn">Login</button>
+                    </a>
+                    <p class="message">Forgot your password? <a href="#">Reset Password</a></p>
+                </form>
+
+                <!-- Registration Form -->
+                <form id="register-form">
+                    <h2>Register</h2>
+                    <div class="form-group">
+                        <label for="register-name">Full Name</label>
+                        <input type="text" id="register-name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-email">Email</label>
+                        <input type="email" id="register-email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-password">Password</label>
+                        <input type="password" id="register-password" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-confirm-password">Confirm Password</label>
+                        <input type="password" id="register-confirm-password" required>
+                    </div>
+                    <button type="submit" class="btn"><a href="index.html">Register</a></button>
+                    <p class="message">Already registered? <a href="#">Login</a></p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Link to external JavaScript file -->
+    <script src="js/app.js"></script>
+</body>
+</html>
